@@ -88,6 +88,10 @@ a {
   align-items: center;
 }
 
+.page-header .actions {
+  align-items: flex-end;
+}
+
 .card {
   background: var(--surface);
   border: 1px solid var(--border);

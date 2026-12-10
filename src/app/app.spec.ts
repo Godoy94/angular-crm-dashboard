@@ -1,24 +1,37 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { provideFakeStorage } from '../testing/fake-storage';
 import { App } from './app';
 
 describe('App', () => {
-  beforeEach(async () => {
+  async function render() {
     await TestBed.configureTestingModule({
       imports: [App],
-    })
-      .compileComponents();
-  });
-
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', async () => {
+      providers: [provideRouter([]), provideFakeStorage()],
+    }).compileComponents();
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, angular-crm-dashboard');
+    return fixture;
+  }
+
+  it('renders the main navigation', async () => {
+    const fixture = await render();
+    const links = Array.from<HTMLAnchorElement>(fixture.nativeElement.querySelectorAll('nav a')).map((a) =>
+      a.textContent?.trim(),
+    );
+    expect(links).toEqual(['📊 Dashboard', '🧭 Pipeline', '👤 Contatos', '🏢 Empresas']);
+  });
+
+  it('toggles the mobile menu', async () => {
+    const fixture = await render();
+    const el: HTMLElement = fixture.nativeElement;
+    const toggle = el.querySelector<HTMLButtonElement>('.menu-toggle')!;
+    expect(el.querySelector('.sidebar')?.classList.contains('open')).toBe(false);
+
+    toggle.click();
+    await fixture.whenStable();
+
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(el.querySelector('.sidebar')?.classList.contains('open')).toBe(true);
   });
 });

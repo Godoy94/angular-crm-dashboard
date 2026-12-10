@@ -35,6 +35,9 @@ td {
   padding: 0.7rem 0.9rem;
   text-align: left;
   border-bottom: 1px solid var(--border);
+}
+
+th {
   white-space: nowrap;
 }
 
@@ -76,7 +79,11 @@ tbody tr:last-child td {
 }
 
 .actions-cell {
-  display: table-cell;
+  white-space: nowrap;
+
+  > * + * {
+    margin-left: 0.35rem;
+  }
 }
 
 .pagination {
