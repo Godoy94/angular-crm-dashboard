@@ -1,0 +1,68 @@
+<div class="page-header">
+  <div>
+    <h1>Pipeline de vendas</h1>
+    <p>
+      Arraste os cartões entre as etapas. Em aberto:
+      <strong>{{ openTotal() | currency: 'BRL' }}</strong>
+    </p>
+  </div>
+  <button type="button" class="btn btn--primary" (click)="newDeal()">+ Novo negócio</button>
+</div>
+
+<div class="board" cdkDropListGroup>
+  @for (column of columns(); track column.id) {
+    <section class="column" [attr.aria-label]="'Etapa ' + column.label" [style.--stage-color]="column.color">
+      <header class="column-header">
+        <div class="column-title">
+          <h2>{{ column.label }}</h2>
+          <span class="count" [attr.aria-label]="column.deals.length + ' negócios'">{{ column.deals.length }}</span>
+        </div>
+        <strong class="column-total">{{ column.total | currency: 'BRL' : 'symbol' : '1.0-0' }}</strong>
+      </header>
+
+      <div
+        class="drop-list"
+        cdkDropList
+        [cdkDropListData]="column.deals"
+        (cdkDropListDropped)="drop($event, column.id)"
+      >
+        @for (deal of column.deals; track deal.id) {
+          <article class="deal" cdkDrag [cdkDragData]="deal">
+            <div class="deal-placeholder" *cdkDragPlaceholder></div>
+            <h3>{{ deal.title }}</h3>
+            <p class="deal-company">{{ companyName(deal) }}</p>
+            @if (contactName(deal); as contact) {
+              <p class="deal-contact">👤 {{ contact }}</p>
+            }
+            <div class="deal-meta">
+              <strong>{{ deal.value | currency: 'BRL' : 'symbol' : '1.0-0' }}</strong>
+              <span class="muted">{{ deal.expectedCloseDate | date: 'dd/MM/yy' }}</span>
+            </div>
+            <div class="deal-actions">
+              <label class="sr-only" [for]="'mover-' + deal.id">Mover {{ deal.title }} para</label>
+              <select
+                [id]="'mover-' + deal.id"
+                [value]="deal.stage"
+                (change)="moveTo(deal, $any($event.target).value)"
+              >
+                @for (stage of stages; track stage.id) {
+                  <option [value]="stage.id" [selected]="stage.id === deal.stage">{{ stage.label }}</option>
+                }
+              </select>
+              <button type="button" class="btn btn--sm" (click)="edit(deal)">
+                Editar<span class="sr-only"> {{ deal.title }}</span>
+              </button>
+              <button type="button" class="btn btn--sm btn--danger" (click)="remove(deal)">
+                Excluir<span class="sr-only"> {{ deal.title }}</span>
+              </button>
+            </div>
+          </article>
+        } @empty {
+          <p class="column-empty">Solte um negócio aqui</p>
+        }
+      </div>
+    </section>
+  }
+</div>
+
+<app-deal-dialog />

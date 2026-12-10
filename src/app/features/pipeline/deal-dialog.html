@@ -1,0 +1,54 @@
+<dialog #dialog aria-labelledby="titulo-dialogo">
+  <h2 id="titulo-dialogo">{{ editingId() ? 'Editar negócio' : 'Novo negócio' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <div class="form-grid">
+      <app-form-field label="Título" controlId="negocio-titulo" [control]="form.controls.title" class="full">
+        <input id="negocio-titulo" formControlName="title" autocomplete="off" />
+      </app-form-field>
+
+      <app-form-field label="Valor (R$)" controlId="negocio-valor" [control]="form.controls.value">
+        <input id="negocio-valor" type="number" min="0" step="100" formControlName="value" />
+      </app-form-field>
+
+      <app-form-field label="Etapa" controlId="negocio-etapa" [control]="form.controls.stage">
+        <select id="negocio-etapa" formControlName="stage">
+          @for (stage of stages; track stage.id) {
+            <option [value]="stage.id">{{ stage.label }}</option>
+          }
+        </select>
+      </app-form-field>
+
+      <app-form-field label="Empresa" controlId="negocio-empresa" [control]="form.controls.companyId">
+        <select id="negocio-empresa" formControlName="companyId">
+          <option value="">Sem empresa</option>
+          @for (company of companies(); track company.id) {
+            <option [value]="company.id">{{ company.name }}</option>
+          }
+        </select>
+      </app-form-field>
+
+      <app-form-field label="Contato" controlId="negocio-contato" [control]="form.controls.contactId">
+        <select id="negocio-contato" formControlName="contactId">
+          <option value="">Sem contato</option>
+          @for (contact of contacts(); track contact.id) {
+            <option [value]="contact.id">{{ contact.name }}</option>
+          }
+        </select>
+      </app-form-field>
+
+      <app-form-field
+        label="Previsão de fechamento"
+        controlId="negocio-data"
+        [control]="form.controls.expectedCloseDate"
+        class="full"
+      >
+        <input id="negocio-data" type="date" formControlName="expectedCloseDate" />
+      </app-form-field>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn" (click)="close()">Cancelar</button>
+      <button type="submit" class="btn btn--primary">Salvar negócio</button>
+    </div>
+  </form>
+</dialog>

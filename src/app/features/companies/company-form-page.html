@@ -1,0 +1,51 @@
+<div class="page-header">
+  <div>
+    <h1>{{ editing() ? 'Editar empresa' : 'Nova empresa' }}</h1>
+    <p>Informe os dados da empresa.</p>
+  </div>
+</div>
+
+<form class="card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <div class="form-grid">
+    <app-form-field label="Razão social / nome" controlId="nome" [control]="form.controls.name" class="full">
+      <input id="nome" formControlName="name" autocomplete="off" />
+    </app-form-field>
+
+    <app-form-field label="Setor" controlId="setor" [control]="form.controls.industry">
+      <select id="setor" formControlName="industry">
+        @for (industry of industries; track industry) {
+          <option [value]="industry">{{ industry }}</option>
+        }
+      </select>
+    </app-form-field>
+
+    <app-form-field label="Porte (funcionários)" controlId="porte" [control]="form.controls.size">
+      <select id="porte" formControlName="size">
+        @for (size of sizes; track size) {
+          <option [value]="size">{{ size }}</option>
+        }
+      </select>
+    </app-form-field>
+
+    <app-form-field label="Cidade" controlId="cidade" [control]="form.controls.city">
+      <input id="cidade" formControlName="city" />
+    </app-form-field>
+
+    <app-form-field label="Estado" controlId="estado" [control]="form.controls.state">
+      <select id="estado" formControlName="state">
+        @for (state of states; track state) {
+          <option [value]="state">{{ state }}</option>
+        }
+      </select>
+    </app-form-field>
+
+    <app-form-field label="Site" controlId="site" [control]="form.controls.website" class="full">
+      <input id="site" type="url" formControlName="website" placeholder="https://empresa.com.br" />
+    </app-form-field>
+  </div>
+
+  <div class="form-actions">
+    <a routerLink="/empresas" class="btn">Cancelar</a>
+    <button type="submit" class="btn btn--primary">Salvar empresa</button>
+  </div>
+</form>

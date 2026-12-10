@@ -1,1 +1,281 @@
-/* You can add global styles to this file, and also import other style files */
+// Design system: tokens, base, layout primitives and shared components.
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --text: #1b2340;
+  --muted: #5d6685;
+  --border: #e1e5f0;
+  --primary: #3b5bdb;
+  --primary-dark: #2f49b3;
+  --primary-soft: #e8edff;
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --danger: #c62828;
+  --danger-soft: #fee2e2;
+  --sidebar: #141a33;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgb(20 26 51 / 6%), 0 6px 20px rgb(20 26 51 / 6%);
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  margin: 0;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: var(--primary);
+}
+
+:focus-visible {
+  outline: 3px solid #a5b4fc;
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+// ---- Page layout ----
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+
+  p {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+// ---- Buttons ----
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s;
+
+  &:hover {
+    background: #eef1fa;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &--primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+
+    &:hover {
+      background: var(--primary-dark);
+    }
+  }
+
+  &--danger {
+    color: var(--danger);
+    border-color: #f3b9b9;
+
+    &:hover {
+      background: var(--danger-soft);
+    }
+  }
+
+  &--sm {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.82rem;
+  }
+}
+
+// ---- Forms ----
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+
+  .full {
+    grid-column: 1 / -1;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+
+  label {
+    font-weight: 600;
+    font-size: 0.88rem;
+  }
+
+  &.invalid input,
+  &.invalid select,
+  &.invalid textarea {
+    border-color: var(--danger);
+  }
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: 0.8rem;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #c8cee3;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  margin-top: 1.25rem;
+}
+
+// ---- Badges ----
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+
+  &--cliente,
+  &--ganho {
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  &--lead {
+    background: var(--warning-soft);
+    color: var(--warning);
+  }
+
+  &--inativo,
+  &--perdido {
+    background: #e5e7eb;
+    color: #4b5563;
+  }
+}
+
+// ---- Dialog ----
+dialog {
+  border: 0;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  width: min(560px, calc(100% - 2rem));
+  box-shadow: 0 20px 60px rgb(20 26 51 / 35%);
+  color: var(--text);
+
+  &::backdrop {
+    background: rgb(20 26 51 / 55%);
+  }
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 2rem 1rem;
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ---- CDK drag and drop (the preview is rendered outside the component) ----
+.cdk-drag-preview {
+  box-shadow: 0 12px 30px rgb(20 26 51 / 30%);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 0.75rem;
+}
+
+.cdk-drag-animating {
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) {
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}

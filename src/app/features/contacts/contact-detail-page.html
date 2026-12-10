@@ -1,0 +1,114 @@
+@if (contact(); as current) {
+  <div class="page-header">
+    <div>
+      <h1>{{ current.name }}</h1>
+      <p>
+        {{ current.role || 'Sem cargo informado' }}
+        @if (company(); as firm) {
+          · <a [routerLink]="['/empresas', firm.id, 'editar']">{{ firm.name }}</a>
+        }
+      </p>
+    </div>
+    <div class="actions">
+      <a routerLink="/contatos" class="btn">Voltar</a>
+      <a [routerLink]="['editar']" class="btn">Editar</a>
+      <button type="button" class="btn btn--danger" (click)="remove()">Excluir</button>
+    </div>
+  </div>
+
+  <div class="detail-layout">
+    <div class="grid">
+      <section class="card" aria-labelledby="titulo-dados">
+        <h2 id="titulo-dados">Dados do contato</h2>
+        <dl class="info">
+          <div><dt>E-mail</dt><dd><a [href]="'mailto:' + current.email">{{ current.email }}</a></dd></div>
+          <div><dt>Telefone</dt><dd>{{ current.phone || '—' }}</dd></div>
+          <div>
+            <dt>Status</dt>
+            <dd><span class="badge badge--{{ current.status }}">{{ statusLabels[current.status] }}</span></dd>
+          </div>
+          <div><dt>Origem</dt><dd>{{ current.source }}</dd></div>
+          <div><dt>Cadastrado em</dt><dd>{{ current.createdAt | date: 'dd/MM/yyyy' }}</dd></div>
+        </dl>
+      </section>
+
+      <section class="card" aria-labelledby="titulo-negocios">
+        <h2 id="titulo-negocios">Negócios</h2>
+        @if (deals().length === 0) {
+          <p class="muted">Nenhum negócio vinculado.</p>
+        } @else {
+          <ul class="deal-list">
+            @for (deal of deals(); track deal.id) {
+              <li>
+                <span>{{ deal.title }}</span>
+                <span>
+                  <strong>{{ deal.value | currency: 'BRL' }}</strong>
+                  <span class="badge badge--{{ deal.stage }}">{{ stageLabels[deal.stage] }}</span>
+                </span>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="titulo-timeline">
+      <h2 id="titulo-timeline">Linha do tempo de atividades</h2>
+
+      <form [formGroup]="form" (ngSubmit)="addActivity()" class="activity-form" novalidate aria-label="Registrar atividade">
+        <div class="form-grid">
+          <app-form-field label="Tipo" controlId="tipo" [control]="form.controls.type">
+            <select id="tipo" formControlName="type">
+              @for (type of activityTypes; track type.id) {
+                <option [value]="type.id">{{ type.icon }} {{ type.label }}</option>
+              }
+            </select>
+          </app-form-field>
+          <app-form-field label="Data e hora" controlId="data" [control]="form.controls.date">
+            <input id="data" type="datetime-local" formControlName="date" />
+          </app-form-field>
+          <app-form-field label="Título" controlId="titulo" [control]="form.controls.title" class="full">
+            <input id="titulo" formControlName="title" placeholder="Ex.: Reunião de alinhamento" />
+          </app-form-field>
+          <app-form-field label="Observações" controlId="notas" [control]="form.controls.notes" class="full">
+            <textarea id="notas" formControlName="notes"></textarea>
+          </app-form-field>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary">Registrar atividade</button>
+        </div>
+      </form>
+
+      @if (timeline().length === 0) {
+        <p class="empty">Nenhuma atividade registrada ainda.</p>
+      } @else {
+        <ol class="timeline" aria-label="Atividades do contato">
+          @for (activity of timeline(); track activity.id) {
+            <li>
+              <span class="timeline-icon" aria-hidden="true">{{ typeInfo(activity.type).icon }}</span>
+              <div class="timeline-body">
+                <div class="timeline-head">
+                  <strong>{{ activity.title }}</strong>
+                  <button type="button" class="btn btn--sm" (click)="removeActivity(activity.id)">
+                    Remover<span class="sr-only"> {{ activity.title }}</span>
+                  </button>
+                </div>
+                <span class="muted">
+                  {{ typeInfo(activity.type).label }} · {{ activity.date | date: "dd/MM/yyyy 'às' HH:mm" }}
+                </span>
+                @if (activity.notes) {
+                  <p>{{ activity.notes }}</p>
+                }
+              </div>
+            </li>
+          }
+        </ol>
+      }
+    </section>
+  </div>
+} @else {
+  <div class="card empty">
+    <h1>Contato não encontrado</h1>
+    <a routerLink="/contatos" class="btn">Voltar para contatos</a>
+  </div>
+}

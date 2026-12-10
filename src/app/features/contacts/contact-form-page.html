@@ -1,0 +1,56 @@
+<div class="page-header">
+  <div>
+    <h1>{{ editing() ? 'Editar contato' : 'Novo contato' }}</h1>
+    <p>Preencha os dados principais do contato.</p>
+  </div>
+</div>
+
+<form class="card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <div class="form-grid">
+    <app-form-field label="Nome completo" controlId="nome" [control]="form.controls.name" class="full">
+      <input id="nome" formControlName="name" autocomplete="off" />
+    </app-form-field>
+
+    <app-form-field label="E-mail" controlId="email" [control]="form.controls.email">
+      <input id="email" type="email" formControlName="email" />
+    </app-form-field>
+
+    <app-form-field label="Telefone" controlId="telefone" [control]="form.controls.phone">
+      <input id="telefone" type="tel" formControlName="phone" placeholder="(11) 99999-0000" />
+    </app-form-field>
+
+    <app-form-field label="Cargo" controlId="cargo" [control]="form.controls.role">
+      <input id="cargo" formControlName="role" />
+    </app-form-field>
+
+    <app-form-field label="Empresa" controlId="empresa" [control]="form.controls.companyId">
+      <select id="empresa" formControlName="companyId">
+        <option value="">Sem empresa</option>
+        @for (company of companies(); track company.id) {
+          <option [value]="company.id">{{ company.name }}</option>
+        }
+      </select>
+    </app-form-field>
+
+    <app-form-field label="Status" controlId="status" [control]="form.controls.status">
+      <select id="status" formControlName="status">
+        @for (status of statuses; track status.id) {
+          <option [value]="status.id">{{ status.label }}</option>
+        }
+      </select>
+    </app-form-field>
+
+    <app-form-field label="Origem" controlId="origem" [control]="form.controls.source">
+      <select id="origem" formControlName="source">
+        @for (source of sources; track source) {
+          <option [value]="source">{{ source }}</option>
+        }
+      </select>
+    </app-form-field>
+  </div>
+
+  <div class="form-actions">
+    <a routerLink="/contatos" class="btn">Cancelar</a>
+    <button type="submit" class="btn btn--primary">Salvar contato</button>
+  </div>
+</form>

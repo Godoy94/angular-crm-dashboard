@@ -1,0 +1,86 @@
+<div class="table-toolbar">
+  <div class="field">
+    <label [for]="uid + '-busca'">{{ searchLabel() }}</label>
+    <input
+      [id]="uid + '-busca'"
+      type="search"
+      [placeholder]="searchPlaceholder()"
+      [value]="search()"
+      (input)="onSearch($any($event.target).value)"
+    />
+  </div>
+  <div class="field">
+    <label [for]="uid + '-tamanho'">Linhas por página</label>
+    <select [id]="uid + '-tamanho'" [value]="pageSize()" (change)="onPageSize($any($event.target).value)">
+      @for (size of pageSizes; track size) {
+        <option [value]="size" [selected]="size === pageSize()">{{ size }}</option>
+      }
+    </select>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">{{ caption() }}</caption>
+    <thead>
+      <tr>
+        @for (column of columns(); track column.key) {
+          <th scope="col" [attr.aria-sort]="ariaSort(column)" [class.right]="column.align === 'right'">
+            @if (column.sortable) {
+              <button type="button" class="sort" (click)="toggleSort(column)">
+                {{ column.label }}
+                <span aria-hidden="true" class="arrow">
+                  @if (sortKey() === column.key) {
+                    {{ sortDirection() === 'asc' ? '▲' : '▼' }}
+                  } @else {
+                    ↕
+                  }
+                </span>
+              </button>
+            } @else {
+              {{ column.label }}
+            }
+          </th>
+        }
+        @if (actionsTemplate()) {
+          <th scope="col" class="right"><span class="sr-only">Ações</span></th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of visibleRows(); track row.id) {
+        <tr>
+          @for (column of columns(); track column.key) {
+            <td [class.right]="column.align === 'right'">
+              @if (cellTemplate(column.key); as template) {
+                <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="{ $implicit: row }" />
+              } @else {
+                {{ column.value(row) }}
+              }
+            </td>
+          }
+          @if (actionsTemplate(); as template) {
+            <td class="right actions-cell">
+              <ng-container [ngTemplateOutlet]="template" [ngTemplateOutletContext]="{ $implicit: row }" />
+            </td>
+          }
+        </tr>
+      } @empty {
+        <tr>
+          <td [attr.colspan]="columns().length + (actionsTemplate() ? 1 : 0)" class="empty">{{ emptyMessage() }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="pagination">
+  <span class="muted" role="status">{{ rangeLabel() }}</span>
+  <div class="actions">
+    <button type="button" class="btn btn--sm" [disabled]="page() <= 1" (click)="goTo(page() - 1)">Anterior</button>
+    <span class="muted">Página {{ page() }} de {{ totalPages() }}</span>
+    <button type="button" class="btn btn--sm" [disabled]="page() >= totalPages()" (click)="goTo(page() + 1)">
+      Próxima
+    </button>
+  </div>
+</div>

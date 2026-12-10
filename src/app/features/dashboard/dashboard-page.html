@@ -1,0 +1,91 @@
+<div class="page-header">
+  <div>
+    <h1>Dashboard</h1>
+    <p>Visão geral das vendas, do pipeline e da carteira de clientes.</p>
+  </div>
+  <a routerLink="/pipeline" class="btn btn--primary">Abrir pipeline</a>
+</div>
+
+<section class="kpis" aria-label="Indicadores principais">
+  <article class="card kpi">
+    <span class="kpi-label">Receita ganha</span>
+    <strong class="kpi-value" data-testid="kpi-won">{{ kpis().wonRevenue | currency: 'BRL' : 'symbol' : '1.0-0' }}</strong>
+  </article>
+  <article class="card kpi">
+    <span class="kpi-label">Pipeline em aberto</span>
+    <strong class="kpi-value" data-testid="kpi-open">{{ kpis().openPipeline | currency: 'BRL' : 'symbol' : '1.0-0' }}</strong>
+    <span class="muted">{{ kpis().openDeals }} negócios</span>
+  </article>
+  <article class="card kpi">
+    <span class="kpi-label">Taxa de conversão</span>
+    <strong class="kpi-value" data-testid="kpi-win-rate">{{ kpis().winRate | percent: '1.0-0' }}</strong>
+  </article>
+  <article class="card kpi">
+    <span class="kpi-label">Ticket médio</span>
+    <strong class="kpi-value">{{ kpis().averageTicket | currency: 'BRL' : 'symbol' : '1.0-0' }}</strong>
+  </article>
+  <article class="card kpi">
+    <span class="kpi-label">Contatos</span>
+    <strong class="kpi-value" data-testid="kpi-contacts">{{ contactCount() }}</strong>
+    <span class="muted">{{ companyCount() }} empresas</span>
+  </article>
+</section>
+
+<div class="charts">
+  <section class="card chart-card" aria-labelledby="graf-receita">
+    <h2 id="graf-receita">Receita ganha por mês</h2>
+    <div class="chart-box">
+      <canvas baseChart type="bar" [data]="revenueChart()" [options]="moneyAxisOptions" aria-label="Gráfico de barras da receita ganha por mês" role="img"></canvas>
+    </div>
+  </section>
+
+  <section class="card chart-card" aria-labelledby="graf-etapas">
+    <h2 id="graf-etapas">Valor por etapa do funil</h2>
+    <div class="chart-box">
+      <canvas baseChart type="bar" [data]="stageChart()" [options]="moneyAxisOptions" aria-label="Gráfico de barras do valor por etapa do funil" role="img"></canvas>
+    </div>
+  </section>
+
+  <section class="card chart-card" aria-labelledby="graf-origem">
+    <h2 id="graf-origem">Contatos por origem</h2>
+    <div class="chart-box">
+      <canvas baseChart type="doughnut" [data]="sourceChart()" [options]="doughnutOptions" aria-label="Gráfico de rosca dos contatos por origem" role="img"></canvas>
+    </div>
+  </section>
+</div>
+
+<div class="lists">
+  <section class="card" aria-labelledby="top-negocios">
+    <h2 id="top-negocios">Maiores negócios em aberto</h2>
+    <ul class="simple-list">
+      @for (deal of topDeals(); track deal.id) {
+        <li>
+          <span>
+            {{ deal.title }}
+            <span class="badge">{{ stageLabels[deal.stage] }}</span>
+          </span>
+          <strong>{{ deal.value | currency: 'BRL' : 'symbol' : '1.0-0' }}</strong>
+        </li>
+      } @empty {
+        <li class="muted">Nenhum negócio em aberto.</li>
+      }
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="atividades">
+    <h2 id="atividades">Atividades recentes</h2>
+    <ul class="simple-list">
+      @for (activity of recentActivities(); track activity.id) {
+        <li>
+          <span>
+            {{ activity.title }}
+            <span class="muted">· {{ activity.contact }}</span>
+          </span>
+          <span class="muted">{{ activity.date | date: 'dd/MM/yy' }}</span>
+        </li>
+      } @empty {
+        <li class="muted">Nenhuma atividade registrada.</li>
+      }
+    </ul>
+  </section>
+</div>

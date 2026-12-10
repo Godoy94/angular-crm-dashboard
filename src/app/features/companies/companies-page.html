@@ -1,0 +1,38 @@
+<div class="page-header">
+  <div>
+    <h1>Empresas</h1>
+    <p>{{ rows().length }} empresas na visualização atual.</p>
+  </div>
+  <div class="actions">
+    <div class="field">
+      <label for="filtro-setor">Setor</label>
+      <select id="filtro-setor" [value]="industryFilter()" (change)="setIndustry($any($event.target).value)">
+        <option value="">Todos</option>
+        @for (industry of industries; track industry) {
+          <option [value]="industry">{{ industry }}</option>
+        }
+      </select>
+    </div>
+    <a routerLink="novo" class="btn btn--primary">+ Nova empresa</a>
+  </div>
+</div>
+
+<div class="card">
+  <app-data-table
+    caption="Lista de empresas"
+    searchLabel="Buscar empresas"
+    searchPlaceholder="Nome, setor, cidade..."
+    [columns]="columns"
+    [rows]="rows()"
+  >
+    <ng-template appCell="name" let-company>
+      <a [routerLink]="[company.id, 'editar']">{{ company.name }}</a>
+    </ng-template>
+    <ng-template appRowActions let-company>
+      <a [routerLink]="[company.id, 'editar']" class="btn btn--sm">Editar<span class="sr-only"> {{ company.name }}</span></a>
+      <button type="button" class="btn btn--sm btn--danger" (click)="remove(company)">
+        Excluir<span class="sr-only"> {{ company.name }}</span>
+      </button>
+    </ng-template>
+  </app-data-table>
+</div>

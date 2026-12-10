@@ -1,0 +1,41 @@
+<div class="page-header">
+  <div>
+    <h1>Contatos</h1>
+    <p>{{ rows().length }} contatos na visualização atual.</p>
+  </div>
+  <div class="actions">
+    <div class="field">
+      <label for="filtro-status">Status</label>
+      <select id="filtro-status" [value]="statusFilter()" (change)="setStatus($any($event.target).value)">
+        <option value="">Todos</option>
+        @for (status of statuses; track status.id) {
+          <option [value]="status.id">{{ status.label }}</option>
+        }
+      </select>
+    </div>
+    <a routerLink="novo" class="btn btn--primary">+ Novo contato</a>
+  </div>
+</div>
+
+<div class="card">
+  <app-data-table
+    caption="Lista de contatos"
+    searchLabel="Buscar contatos"
+    searchPlaceholder="Nome, empresa, e-mail..."
+    [columns]="columns"
+    [rows]="rows()"
+  >
+    <ng-template appCell="name" let-contact>
+      <a [routerLink]="[contact.id]">{{ contact.name }}</a>
+    </ng-template>
+    <ng-template appCell="status" let-contact>
+      <span class="badge badge--{{ contact.status }}">{{ statusLabel(contact.status) }}</span>
+    </ng-template>
+    <ng-template appRowActions let-contact>
+      <a [routerLink]="[contact.id, 'editar']" class="btn btn--sm">Editar<span class="sr-only"> {{ contact.name }}</span></a>
+      <button type="button" class="btn btn--sm btn--danger" (click)="remove(contact)">
+        Excluir<span class="sr-only"> {{ contact.name }}</span>
+      </button>
+    </ng-template>
+  </app-data-table>
+</div>

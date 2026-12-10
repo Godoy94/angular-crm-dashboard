@@ -1,0 +1,136 @@
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--primary);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 100;
+
+  &:focus {
+    left: 0;
+  }
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--sidebar);
+  color: #cfd6f5;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 10px;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+
+    &:hover {
+      background: rgb(255 255 255 / 8%);
+    }
+
+    &.active {
+      background: var(--primary);
+      color: #fff;
+    }
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #fff;
+  padding-inline: 0.5rem;
+}
+
+.brand-logo {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--primary);
+}
+
+.reset {
+  margin-top: auto;
+  background: transparent;
+  border: 1px solid rgb(255 255 255 / 25%);
+  color: inherit;
+  border-radius: 10px;
+  padding: 0.55rem;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+
+  &:hover {
+    background: rgb(255 255 255 / 8%);
+  }
+}
+
+.content {
+  padding: clamp(1rem, 3vw, 2rem);
+  min-width: 0;
+  outline: none;
+}
+
+.topbar {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--sidebar);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .brand-mobile {
+    font-weight: 800;
+  }
+
+  .sidebar {
+    display: none;
+    position: fixed;
+    inset: 52px 0 0 0;
+    height: auto;
+    z-index: 15;
+
+    &.open {
+      display: flex;
+    }
+  }
+}
