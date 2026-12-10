@@ -19,6 +19,7 @@
 }
 
 .table-wrap {
+  position: relative; // keeps visually hidden text inside the scroll area
   overflow-x: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius);
